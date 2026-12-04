@@ -1839,3 +1839,7 @@ section {
 .card.custom:focus-visible {
   box-shadow: 0 0 0 1px var(--oro), 0 24px 60px -30px rgba(255, 95, 23, 0.7);
 }
+
+.grid.full > .card:first-child .card-media img {
+  object-position: 50% 85%;
+}
