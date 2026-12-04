@@ -138,7 +138,7 @@ function Reel({ lang }) {
   );
 }
 
-function Card({ p, lang, t, i }) {
+function Card({ p, lang, t, i, wide }) {
   const vid = useRef(null);
   return (
     <a
@@ -149,7 +149,10 @@ function Card({ p, lang, t, i }) {
       onMouseLeave={() => vid.current && (vid.current.pause(), (vid.current.currentTime = 0))}
     >
       <div className="card-media">
-        <img src={ph(p.photo, 480)} srcSet={`${ph(p.photo, 480)} 480w, ${ph(p.photo, 900)} 900w`} sizes="(max-width: 700px) 92vw, 30vw" alt={p.name} loading="lazy" />
+        <picture>
+          {wide ? <source media="(min-width: 1100px)" srcSet={ph(p.photo, 1200, 0.65)} /> : null}
+          <img src={ph(p.photo, 480)} srcSet={`${ph(p.photo, 480)} 480w, ${ph(p.photo, 900)} 900w`} sizes="(max-width: 700px) 92vw, 30vw" alt={p.name} loading="lazy" />
+        </picture>
         {p.video ? <video ref={vid} src={p.video} muted loop playsInline preload="none" /> : null}
         <span className="chip glass">{p.type[lang]}</span>
         {p.demos ? <span className="chip live">● {t.live}</span> : null}
@@ -442,7 +445,7 @@ export default function App() {
             </div>
             <div className={'grid' + (filter === 'all' ? ' full' : '')}>
               {list.map((p, i) => (
-                <Card key={p.id} p={p} lang={lang} t={t} i={i} />
+                <Card key={p.id} p={p} lang={lang} t={t} i={i} wide={filter === 'all' && i === 0} />
               ))}
               {filter === 'all' ? (
                 <button className="card custom rv" onClick={() => setAsk({ custom: true })}>

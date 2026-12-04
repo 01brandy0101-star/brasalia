@@ -60,8 +60,8 @@ export const PRODUCTS = [
   {
     id: 'dealer',
     img: 'dealer',
-    photo: 'photo-1774979300787-bd3563a085b8',
-    photo2: 'photo-1763165524638-c603d1686492',
+    photo: 'photo-1763165524638-c603d1686492',
+    photo2: 'photo-1769641240938-1125d7421364',
     type: { es: 'Dealer de carros', en: 'Car dealer' },
     name: 'Showroom 360',
     hook: { es: 'El cliente gira el carro con el dedo y te manda su oferta.', en: 'Buyers spin the car with a finger and send you an offer.' },
